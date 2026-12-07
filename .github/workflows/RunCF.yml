@@ -17,13 +17,12 @@ jobs:
     environment: cf
     steps:
       - uses: actions/checkout@v4
-      - name: Setup Rust (pinned)
-        uses: dtolnay/rust-toolchain@nightly
+      - name: Setup Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
       - name: deploy
-        env:
-          RUSTFLAGS: "-C symbol-mangling-version=legacy -Zunstable-options -C target-feature=+reference-types"
         uses: cloudflare/wrangler-action@v3
         with:
-            apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          wranglerVersion: '4'
