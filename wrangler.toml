@@ -12,7 +12,7 @@ binding = "YUMI"
 id = "69f57aab95aa4681b9333d556b62ac99"
 
 [build]
-command = "cargo install worker-build@0.9.0 && worker-build --release"
+command = "cargo install worker-build@0.9.0 && worker-build --release --no-panic-recovery"
 
 [env.dev]
 build = { command = "cargo install worker-build@0.9.0 && worker-build --dev" }
